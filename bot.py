@@ -138,6 +138,21 @@ async def cmd_start(message: Message, state: FSMContext):
         reply_markup=kb_main()
     )
 
+@dp.message(Command("help"))
+@dp.message(F.text == "ℹ️ Помощь")
+async def cmd_help(message: Message):
+    await message.answer(
+        "🤖 <b>Как я работаю:</b>\n\n"
+        "1. Выбираешь транспорт (Мото/Авто).\n"
+        "2. Указываешь состояние (Новое/БУ).\n"
+        "3. Вводишь бюджет, год выпуска и топливо.\n"
+        "4. Отвечаешь на вопросы о характеристиках.\n\n"
+        "Я нахожу подходящие варианты и даю ссылки на Auto.ru.\n"
+        "Можешь сохранять понравившиеся варианты в избранное ⭐.\n\n"
+        "Команды:\n/start - перезапуск\n/cancel - отмена",
+        parse_mode="HTML"
+    )
+
 @dp.message(Command("cancel"))
 @dp.message(F.text == "❌ Отмена")
 async def cmd_cancel(message: Message, state: FSMContext):
@@ -303,7 +318,6 @@ async def process_transmission(message: Message, state: FSMContext):
         if d["is_used"] != "any" and m["is_used"] != d["is_used"]: continue
         if d["fuel"] != "не важно" and m["fuel_system"] != d["fuel"]: continue
         
-        # Фильтр по году (пересечение диапазонов)
         if not (m["max_year"] >= d["year_min"] and m["min_year"] <= d["year_max"]): continue
         
         if d["v_type"] == "moto":
