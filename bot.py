@@ -12,24 +12,45 @@ BOT_TOKEN = "9288888611:AAEVpbBfbhVV5StayyKd_fZ5p2D5V0y78nM"
 # ===================
 
 DATABASE = [
-    # МОТОЦИКЛЫ
-    {"id": "mt07", "type": "moto", "name": "Yamaha MT-07", "min_budget": 700000, "max_budget": 1200000, "cc": 689, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "is_used": False, "description": "Легендарный 'мастер торк'. Очень резвый и легкий."},
-    {"id": "ninja400", "type": "moto", "name": "Kawasaki Ninja 400", "min_budget": 450000, "max_budget": 750000, "cc": 399, "moto_type": "спорт", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "новичок", "спорт"], "min_height": 160, "is_used": True, "description": "Лучший спорт-байк для новичков. Много хороших вариантов на вторичке."},
-    {"id": "cb500f", "type": "moto", "name": "Honda CB500F", "min_budget": 550000, "max_budget": 900000, "cc": 471, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "is_used": True, "description": "Сама надежность. Золотая середина."},
+    # ================= МОТОЦИКЛЫ =================
+    {"id": "m1", "type": "moto", "name": "Motoland XR 250", "min_budget": 180000, "max_budget": 280000, "cc": 250, "moto_type": "эндуро/турист", "transmission": "механика", "cooling": "воздушное", "purpose": ["город", "трасса", "круиз", "новичок"], "min_height": 165, "is_used": False, "min_year": 2021, "max_year": 2024, "fuel_system": "инжектор", "description": "Бюджетный китайский тур-эндуро."},
+    {"id": "m2", "type": "moto", "name": "Regulmoto Sport 003", "min_budget": 150000, "max_budget": 250000, "cc": 250, "moto_type": "спорт", "transmission": "механика", "cooling": "воздушное", "purpose": ["город", "новичок"], "min_height": 160, "is_used": False, "min_year": 2020, "max_year": 2024, "fuel_system": "карбюратор", "description": "Самый бюджетный спорт для обучения."},
+    {"id": "m3", "type": "moto", "name": "Voge 300 Rally", "min_budget": 350000, "max_budget": 450000, "cc": 292, "moto_type": "эндуро/турист", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "круиз"], "min_height": 170, "is_used": False, "min_year": 2022, "max_year": 2024, "fuel_system": "инжектор", "description": "Современный китайский турист."},
+    {"id": "m4", "type": "moto", "name": "CFMOTO 300NK", "min_budget": 300000, "max_budget": 450000, "cc": 292, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "новичок"], "min_height": 165, "is_used": False, "min_year": 2021, "max_year": 2024, "fuel_system": "инжектор", "description": "Китайский нейкед с TFT-дисплеем."},
+    {"id": "m5", "type": "moto", "name": "Yamaha NMAX 155", "min_budget": 250000, "max_budget": 400000, "cc": 155, "moto_type": "скутер", "transmission": "автомат", "cooling": "жидкостное", "purpose": ["город", "новичок"], "min_height": 155, "is_used": True, "min_year": 2019, "max_year": 2024, "fuel_system": "инжектор", "description": "Лучший городской скутер."},
+    {"id": "m6", "type": "moto", "name": "Kawasaki Ninja 400", "min_budget": 450000, "max_budget": 750000, "cc": 399, "moto_type": "спорт", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "новичок", "спорт"], "min_height": 160, "is_used": True, "min_year": 2018, "max_year": 2024, "fuel_system": "инжектор", "description": "Идеальный спорт для новичков."},
+    {"id": "m7", "type": "moto", "name": "KTM Duke 390", "min_budget": 500000, "max_budget": 850000, "cc": 373, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "спорт"], "min_height": 170, "is_used": True, "min_year": 2017, "max_year": 2024, "fuel_system": "инжектор", "description": "Хулиганский нейкед."},
+    {"id": "m8", "type": "moto", "name": "Honda CB500F", "min_budget": 550000, "max_budget": 900000, "cc": 471, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "is_used": True, "min_year": 2015, "max_year": 2023, "fuel_system": "инжектор", "description": "Надежный японский нейкед."},
+    {"id": "m9", "type": "moto", "name": "Yamaha MT-07", "min_budget": 700000, "max_budget": 1200000, "cc": 689, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "is_used": True, "min_year": 2014, "max_year": 2024, "fuel_system": "инжектор", "description": "Легендарный мастер торк."},
+    {"id": "m10", "type": "moto", "name": "Kawasaki Versys 650", "min_budget": 500000, "max_budget": 900000, "cc": 649, "moto_type": "эндуро/турист", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "круиз"], "min_height": 170, "is_used": True, "min_year": 2015, "max_year": 2024, "fuel_system": "инжектор", "description": "Отличный турист."},
+    {"id": "m11", "type": "moto", "name": "Royal Enfield Himalayan", "min_budget": 350000, "max_budget": 600000, "cc": 411, "moto_type": "эндуро/турист", "transmission": "механика", "cooling": "воздушное", "purpose": ["трасса", "круиз", "новичок"], "min_height": 165, "is_used": True, "min_year": 2016, "max_year": 2023, "fuel_system": "инжектор", "description": "Индийский вездеход."},
+    {"id": "m12", "type": "moto", "name": "Honda NC750X", "min_budget": 800000, "max_budget": 1300000, "cc": 745, "moto_type": "эндуро/турист", "transmission": "автомат", "cooling": "жидкостное", "purpose": ["город", "трасса", "круиз"], "min_height": 170, "is_used": True, "min_year": 2014, "max_year": 2024, "fuel_system": "инжектор", "description": "Универсал с автоматом."},
+    {"id": "m13", "type": "moto", "name": "BMW G310R", "min_budget": 400000, "max_budget": 700000, "cc": 313, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "новичок"], "min_height": 160, "is_used": False, "min_year": 2017, "max_year": 2024, "fuel_system": "инжектор", "description": "Бюджетный BMW."},
+    {"id": "m14", "type": "moto", "name": "Yamaha YBR 125", "min_budget": 150000, "max_budget": 250000, "cc": 125, "moto_type": "нейкед", "transmission": "механика", "cooling": "воздушное", "purpose": ["город", "новичок"], "min_height": 160, "is_used": True, "min_year": 2005, "max_year": 2019, "fuel_system": "карбюратор", "description": "Рабочая лошадка для города."},
+    {"id": "m15", "type": "moto", "name": "Honda CB600F Hornet", "min_budget": 300000, "max_budget": 500000, "cc": 599, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "спорт"], "min_height": 165, "is_used": True, "min_year": 2000, "max_year": 2013, "fuel_system": "карбюратор", "description": "Старый, но злой японец."},
+    {"id": "m16", "type": "moto", "name": "Harley-Davidson Iron 883", "min_budget": 800000, "max_budget": 1500000, "cc": 883, "moto_type": "чоппер", "transmission": "механика", "cooling": "воздушное", "purpose": ["город", "круиз"], "min_height": 165, "is_used": True, "min_year": 2009, "max_year": 2022, "fuel_system": "инжектор", "description": "Настоящий американский чоппер."},
     
-    # АВТОМОБИЛИ
-    {"id": "camry", "type": "auto", "name": "Toyota Camry", "min_budget": 1500000, "max_budget": 3500000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "is_used": True, "description": "Народный выбор для бизнеса и комфортных поездок."},
-    {"id": "rio", "type": "auto", "name": "Kia Rio", "min_budget": 800000, "max_budget": 1800000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "is_used": False, "description": "Идеальный городской автомобиль."},
-    {"id": "vesta", "type": "auto", "name": "Lada Vesta", "min_budget": 600000, "max_budget": 1500000, "moto_type": "седан", "transmission": "механика", "cooling": "жидкостное", "is_used": False, "description": "Российский седан. Дешевый в обслуживании, запчасти есть везде."},
-    {"id": "solaris", "type": "auto", "name": "Hyundai Solaris", "min_budget": 700000, "max_budget": 1600000, "moto_type": "седан", "transmission": "механика", "cooling": "жидкостное", "is_used": True, "description": "Народный любимец. Надежный движок и доступные запчасти."},
+    # ================= АВТОМОБИЛИ =================
+    {"id": "a1", "type": "auto", "name": "Lada Granta", "min_budget": 500000, "max_budget": 1000000, "moto_type": "седан", "transmission": "механика", "cooling": "жидкостное", "is_used": False, "min_year": 2011, "max_year": 2024, "fuel_system": "инжектор", "description": "Самый доступный новый седан."},
+    {"id": "a2", "type": "auto", "name": "Kia Rio", "min_budget": 800000, "max_budget": 1800000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "is_used": True, "min_year": 2011, "max_year": 2023, "fuel_system": "инжектор", "description": "Народный городской автомобиль."},
+    {"id": "a3", "type": "auto", "name": "Hyundai Solaris", "min_budget": 700000, "max_budget": 1600000, "moto_type": "седан", "transmission": "механика", "cooling": "жидкостное", "is_used": True, "min_year": 2010, "max_year": 2023, "fuel_system": "инжектор", "description": "Надежный и ликвидный."},
+    {"id": "a4", "type": "auto", "name": "Toyota Camry", "min_budget": 1500000, "max_budget": 3500000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "is_used": True, "min_year": 2011, "max_year": 2024, "fuel_system": "инжектор", "description": "Бизнес-класс, проверенный временем."},
+    {"id": "a5", "type": "auto", "name": "Volkswagen Polo", "min_budget": 600000, "max_budget": 1400000, "moto_type": "хэтчбек", "transmission": "автомат", "cooling": "жидкостное", "is_used": True, "min_year": 2010, "max_year": 2023, "fuel_system": "инжектор", "description": "Немецкое качество в компактном кузове."},
+    {"id": "a6", "type": "auto", "name": "Lada Vesta", "min_budget": 600000, "max_budget": 1500000, "moto_type": "седан", "transmission": "механика", "cooling": "жидкостное", "is_used": False, "min_year": 2015, "max_year": 2024, "fuel_system": "инжектор", "description": "Российский седан с современным дизайном."},
+    {"id": "a7", "type": "auto", "name": "Kia Sportage", "min_budget": 1500000, "max_budget": 3000000, "moto_type": "кроссовер", "transmission": "автомат", "cooling": "жидкостное", "is_used": True, "min_year": 2010, "max_year": 2024, "fuel_system": "инжектор", "description": "Популярный кроссовер."},
+    {"id": "a8", "type": "auto", "name": "Toyota RAV4", "min_budget": 1800000, "max_budget": 3800000, "moto_type": "кроссовер", "transmission": "автомат", "cooling": "жидкостное", "is_used": True, "min_year": 2013, "max_year": 2024, "fuel_system": "инжектор", "description": "Легендарный японский кроссовер."},
+    {"id": "a9", "type": "auto", "name": "Lada Niva Legend", "min_budget": 500000, "max_budget": 900000, "moto_type": "внедорожник", "transmission": "механика", "cooling": "жидкостное", "is_used": False, "min_year": 1977, "max_year": 2024, "fuel_system": "инжектор", "description": "Настоящий внедорожник за копейки."},
+    {"id": "a10", "type": "auto", "name": "BMW 5 Series", "min_budget": 2000000, "max_budget": 4500000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "is_used": True, "min_year": 2010, "max_year": 2024, "fuel_system": "инжектор", "description": "Немецкий премиум-класс."},
 ]
 
 FAVORITES = {}
 
 class SearchState(StatesGroup):
     vehicle_type = State()
-    condition = State() # Новый или Б/У
+    condition = State()
     budget = State()
+    year = State()
+    fuel_system = State()
     height = State() 
     cooling = State() 
     purpose = State() 
@@ -59,6 +80,13 @@ def kb_condition():
         [KeyboardButton(text="❌ Отмена")],
     ], resize_keyboard=True)
 
+def kb_fuel():
+    return ReplyKeyboardMarkup(keyboard=[
+        [KeyboardButton(text="Инжектор"), KeyboardButton(text="Карбюратор")],
+        [KeyboardButton(text="Не важно")],
+        [KeyboardButton(text="❌ Отмена")],
+    ], resize_keyboard=True)
+
 def kb_cooling():
     return ReplyKeyboardMarkup(keyboard=[
         [KeyboardButton(text="Жидкостное"), KeyboardButton(text="Воздушное")],
@@ -78,6 +106,7 @@ def kb_moto_type():
     return ReplyKeyboardMarkup(keyboard=[
         [KeyboardButton(text="Спорт"), KeyboardButton(text="Нейкед")],
         [KeyboardButton(text="Чоппер"), KeyboardButton(text="Эндуро/Турист")],
+        [KeyboardButton(text="Скутер")],
         [KeyboardButton(text="Не важно")],
         [KeyboardButton(text="❌ Отмена")],
     ], resize_keyboard=True)
@@ -119,7 +148,7 @@ async def cmd_cancel(message: Message, state: FSMContext):
 async def show_favorites(message: Message):
     user_id = message.from_user.id
     if user_id not in FAVORITES or not FAVORITES[user_id]:
-        await message.answer("У тебя пока нет избранного. Жми ⭐ под вариантом, чтобы добавить.")
+        await message.answer("У тебя пока нет избранного. Жми ⭐ под вариантом.")
         return
     
     txt = "⭐ <b>Твоё избранное:</b>\n\n"
@@ -166,15 +195,45 @@ async def process_condition(message: Message, state: FSMContext):
     else: return await message.answer("⚠️ Выбери вариант с клавиатуры.", reply_markup=kb_condition())
         
     await state.set_state(SearchState.budget)
-    await message.answer("💰 <b>Введи бюджет в рублях:</b>\nНапример: 1000000", parse_mode="HTML", reply_markup=kb_cancel())
+    await message.answer("💰 <b>Введи бюджет в рублях:</b>\nНапример: 200000", parse_mode="HTML", reply_markup=kb_cancel())
 
 @dp.message(SearchState.budget)
 async def process_budget(message: Message, state: FSMContext):
     t = message.text.replace(" ", "").replace("₽", "").replace("р", "")
     if not t.isdigit(): return await message.answer("⚠️ Введи число.", reply_markup=kb_cancel())
     b = int(t)
-    if b < 50000 or b > 20000000: return await message.answer("⚠️ Бюджет от 50 000 до 20 000 000 ₽", reply_markup=kb_cancel())
+    if b < 100000 or b > 15000000: return await message.answer("⚠️ Бюджет от 100 000 до 15 000 000 ₽", reply_markup=kb_cancel())
     await state.update_data(budget=b)
+    
+    await state.set_state(SearchState.year)
+    await message.answer("📅 <b>Введи год выпуска (от или диапазон):</b>\nНапример: <code>2015</code> или <code>2015-2020</code>", parse_mode="HTML", reply_markup=kb_cancel())
+
+@dp.message(SearchState.year)
+async def process_year(message: Message, state: FSMContext):
+    t = message.text.strip()
+    if "-" in t:
+        parts = t.split("-")
+        if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+            y_min, y_max = int(parts[0]), int(parts[1])
+        else:
+            return await message.answer("⚠️ Неверный формат. Напиши например: 2015-2020", reply_markup=kb_cancel())
+    elif t.isdigit():
+        y_min = int(t)
+        y_max = 2025
+    else:
+        return await message.answer("⚠️ Напиши год числом или диапазон (2015-2020).", reply_markup=kb_cancel())
+        
+    await state.update_data(year_min=y_min, year_max=y_max)
+    await state.set_state(SearchState.fuel_system)
+    await message.answer("⛽ <b>Выбери тип топливной системы:</b>", parse_mode="HTML", reply_markup=kb_fuel())
+
+@dp.message(SearchState.fuel_system)
+async def process_fuel(message: Message, state: FSMContext):
+    t = message.text.lower()
+    if t == "неважно": t = "не важно"
+    if t not in ["инжектор", "карбюратор", "не важно"]:
+        return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_fuel())
+    await state.update_data(fuel=t)
     
     d = await state.get_data()
     if d["v_type"] == "moto":
@@ -218,7 +277,7 @@ async def process_body_type(message: Message, state: FSMContext):
     d = await state.get_data()
     
     if d["v_type"] == "moto":
-        if t not in ["спорт", "нейкед", "чоппер", "эндуро/турист", "не важно"]: return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_moto_type())
+        if t not in ["спорт", "нейкед", "чоппер", "эндуро/турист", "скутер", "не важно"]: return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_moto_type())
     else:
         if t not in ["седан", "кроссовер", "хэтчбек", "внедорожник", "не важно"]: return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_auto_type())
             
@@ -241,7 +300,11 @@ async def process_transmission(message: Message, state: FSMContext):
         if m["min_budget"] > d["budget"]: continue
         if d["body_type"] != "не важно" and m["moto_type"] != d["body_type"]: continue
         if d["transmission"] != "не важно" and m["transmission"] != d["transmission"]: continue
-        if d["is_used"] != "any" and m["is_used"] != d["is_used"]: continue # Фильтр по б/у
+        if d["is_used"] != "any" and m["is_used"] != d["is_used"]: continue
+        if d["fuel"] != "не важно" and m["fuel_system"] != d["fuel"]: continue
+        
+        # Фильтр по году (пересечение диапазонов)
+        if not (m["max_year"] >= d["year_min"] and m["min_year"] <= d["year_max"]): continue
         
         if d["v_type"] == "moto":
             if m["min_height"] > d.get("height", 0): continue
@@ -258,7 +321,6 @@ async def process_transmission(message: Message, state: FSMContext):
         await message.answer(f"🔎 <b>Найдено: {len(res)}</b>", parse_mode="HTML")
         
         for i, m in enumerate(res, 1):
-            # Формируем правильную ссылку (новое или б/у)
             status = "used" if m["is_used"] else "new"
             if d["v_type"] == "moto":
                 link = f"https://auto.ru/motorcycle/{status}/?query={m['name'].replace(' ', '%20')}"
@@ -266,8 +328,11 @@ async def process_transmission(message: Message, state: FSMContext):
                 link = f"https://auto.ru/cars/{status}/?query={m['name'].replace(' ', '%20')}"
                 
             used_text = "🔄 Б/У" if m["is_used"] else "✨ Новое"
+            year_text = f"{m['min_year']}-{m['max_year']}"
+            fuel_text = m['fuel_system'].capitalize()
             
             txt = f"<b>{i}. {m['name']}</b> ({used_text})\n"
+            txt += f"📅 Года: {year_text} | ⛽ {fuel_text}\n"
             txt += f"💬 {m['description']}\n"
             
             kb = InlineKeyboardMarkup(inline_keyboard=[
