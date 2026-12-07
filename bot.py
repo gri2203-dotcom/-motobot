@@ -7,7 +7,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
 
 # ====== ВСТАВЬ СВОЙ ТОКЕН ВМЕСТО ЭТОГО ТЕКСТА ======
-BOT_TOKEN = "7123456789:AAHfG7kL9pQ2wErTyUiOpAsDfGhJkLzXcV"
+BOT_TOKEN = "9288888611:AAGsoZzBVzozJBJCH50Hso3Xu3xUeTCWCA0"
 # ===================================================
 
 MOTO_DATABASE = [
