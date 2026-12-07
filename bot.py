@@ -11,7 +11,6 @@ from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, InlineKe
 BOT_TOKEN = "9288888611:AAEVpbBfbhVV5StayyKd_fZ5p2D5V0y78nM"
 # ===================
 
-# Единая база (type: "moto" или "auto")
 DATABASE = [
     # МОТОЦИКЛЫ
     {"id": "mt07", "type": "moto", "name": "Yamaha MT-07", "min_budget": 700000, "max_budget": 1200000, "cc": 689, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "description": "Легендарный 'мастер торк'. Очень резвый и легкий."},
@@ -33,10 +32,10 @@ FAVORITES = {}
 class SearchState(StatesGroup):
     vehicle_type = State()
     budget = State()
-    height = State() # Только для мото
-    cooling = State() # Только для мото
-    purpose = State() # Только для мото
-    body_type = State() # Для авто и мото (тип кузова/мота)
+    height = State() 
+    cooling = State() 
+    purpose = State() 
+    body_type = State() 
     transmission = State()
 
 # --- Клавиатуры ---
@@ -110,7 +109,7 @@ async def cmd_start(message: Message, state: FSMContext):
 async def cmd_help(message: Message):
     await message.answer(
         "🤖 <b>Как я работаю:</b>\n\n"
-        "Сначала выбираешь транспорт (Мото или Авто). Потом я задаю нужные вопросы (бюджет, характеристики).\n\n"
+        "Сначала выбираешь транспорт (Мото или Авто). Потом я задаю нужные вопросы.\n\n"
         "Можешь сохранять варианты в избранное ⭐.\n\n"
         "Команды:\n/start /help /cancel",
         parse_mode="HTML"
@@ -157,6 +156,7 @@ async def start_search(message: Message, state: FSMContext):
     await state.set_state(SearchState.vehicle_type)
     await message.answer("🤔 Что будем искать?", reply_markup=kb_vehicle_type())
 
+# Защита: если пишут текст вместо выбора
 @dp.message(SearchState.vehicle_type)
 async def process_vehicle_type(message: Message, state: FSMContext):
     t = message.text.lower()
@@ -165,7 +165,7 @@ async def process_vehicle_type(message: Message, state: FSMContext):
     elif "авто" in t:
         await state.update_data(v_type="auto")
     else:
-        return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_vehicle_type())
+        return await message.answer("⚠️ Пожалуйста, нажми на кнопку ниже (Мотоцикл или Автомобиль).", reply_markup=kb_vehicle_type())
         
     await state.set_state(SearchState.budget)
     await message.answer("💰 <b>Введи бюджет в рублях:</b>\nНапример: 1000000", parse_mode="HTML", reply_markup=kb_cancel())
@@ -174,10 +174,10 @@ async def process_vehicle_type(message: Message, state: FSMContext):
 async def process_budget(message: Message, state: FSMContext):
     t = message.text.replace(" ", "").replace("₽", "").replace("р", "")
     if not t.isdigit():
-        return await message.answer("⚠️ Введи число.")
+        return await message.answer("⚠️ Введи именно число (например 800000).", reply_markup=kb_cancel())
     b = int(t)
     if b < 50000 or b > 20000000:
-        return await message.answer("⚠️ Бюджет от 50 000 до 20 000 000 ₽")
+        return await message.answer("⚠️ Бюджет от 50 000 до 20 000 000 ₽", reply_markup=kb_cancel())
     await state.update_data(budget=b)
     
     d = await state.get_data()
@@ -185,7 +185,6 @@ async def process_budget(message: Message, state: FSMContext):
         await state.set_state(SearchState.height)
         await message.answer("📏 <b>Введи рост в см:</b>\nНапример: 175", parse_mode="HTML", reply_markup=kb_cancel())
     else:
-        # Для авто сразу спрашиваем тип кузова
         await state.set_state(SearchState.body_type)
         await message.answer("🚗 <b>Выбери тип кузова:</b>", parse_mode="HTML", reply_markup=kb_auto_type())
 
@@ -193,10 +192,10 @@ async def process_budget(message: Message, state: FSMContext):
 async def process_height(message: Message, state: FSMContext):
     t = message.text.replace("см", "").replace("cm", "").strip()
     if not t.isdigit():
-        return await message.answer("⚠️ Введи число.")
+        return await message.answer("⚠️ Введи рост числом.", reply_markup=kb_cancel())
     h = int(t)
     if h < 140 or h > 220:
-        return await message.answer("⚠️ Рост от 140 до 220 см")
+        return await message.answer("⚠️ Рост от 140 до 220 см", reply_markup=kb_cancel())
     await state.update_data(height=h)
     await state.set_state(SearchState.cooling)
     await message.answer("❄️ <b>Выбери охлаждение:</b>", parse_mode="HTML", reply_markup=kb_cooling())
@@ -204,8 +203,9 @@ async def process_height(message: Message, state: FSMContext):
 @dp.message(SearchState.cooling)
 async def process_cooling(message: Message, state: FSMContext):
     t = message.text.lower()
-    if t not in ["жидкостное", "воздушное", "не важно"]:
-        return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_cooling())
+    if t not in ["жидкостное", "воздушное", "не важно", "неважно"]:
+        return await message.answer("⚠️ Выбери вариант с клавиатуры.", reply_markup=kb_cooling())
+    if t == "неважно": t = "не важно"
     await state.update_data(cooling=t)
     await state.set_state(SearchState.purpose)
     await message.answer("🎯 <b>Выбери цель:</b>", parse_mode="HTML", reply_markup=kb_purpose())
@@ -214,7 +214,7 @@ async def process_cooling(message: Message, state: FSMContext):
 async def process_purpose(message: Message, state: FSMContext):
     t = message.text.lower()
     if t not in ["город", "трасса", "спорт", "круиз", "новичок"]:
-        return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_purpose())
+        return await message.answer("⚠️ Выбери цель с клавиатуры.", reply_markup=kb_purpose())
     await state.update_data(purpose=t)
     await state.set_state(SearchState.body_type)
     await message.answer("🏍️ <b>Выбери тип мотоцикла:</b>", parse_mode="HTML", reply_markup=kb_moto_type())
@@ -222,14 +222,15 @@ async def process_purpose(message: Message, state: FSMContext):
 @dp.message(SearchState.body_type)
 async def process_body_type(message: Message, state: FSMContext):
     t = message.text.lower()
+    if t == "неважно": t = "не важно"
     d = await state.get_data()
     
     if d["v_type"] == "moto":
         if t not in ["спорт", "нейкед", "чоппер", "эндуро/турист", "не важно"]:
-            return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_moto_type())
+            return await message.answer("⚠️ Выбери тип мотоцикла с клавиатуры.", reply_markup=kb_moto_type())
     else:
         if t not in ["седан", "кроссовер", "хэтчбек", "внедорожник", "не важно"]:
-            return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_auto_type())
+            return await message.answer("⚠️ Выбери тип кузова с клавиатуры.", reply_markup=kb_auto_type())
             
     await state.update_data(body_type=t)
     await state.set_state(SearchState.transmission)
@@ -238,8 +239,9 @@ async def process_body_type(message: Message, state: FSMContext):
 @dp.message(SearchState.transmission)
 async def process_transmission(message: Message, state: FSMContext):
     t = message.text.lower()
+    if t == "неважно": t = "не важно"
     if t not in ["механика", "автомат", "не важно"]:
-        return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_transmission())
+        return await message.answer("⚠️ Пожалуйста, нажми кнопку (Механика, Автомат, Не важно).", reply_markup=kb_transmission())
     
     await state.update_data(transmission=t)
     d = await state.get_data()
@@ -251,7 +253,6 @@ async def process_transmission(message: Message, state: FSMContext):
         if d["body_type"] != "не важно" and m["moto_type"] != d["body_type"]: continue
         if d["transmission"] != "не важно" and m["transmission"] != d["transmission"]: continue
         
-        # Специфичные проверки для мото
         if d["v_type"] == "moto":
             if m["min_height"] > d.get("height", 0): continue
             if d["cooling"] != "не важно" and m["cooling"] != d["cooling"]: continue
