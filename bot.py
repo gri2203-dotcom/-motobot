@@ -13,24 +13,22 @@ BOT_TOKEN = "9288888611:AAEVpbBfbhVV5StayyKd_fZ5p2D5V0y78nM"
 
 DATABASE = [
     # МОТОЦИКЛЫ
-    {"id": "mt07", "type": "moto", "name": "Yamaha MT-07", "min_budget": 700000, "max_budget": 1200000, "cc": 689, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "description": "Легендарный 'мастер торк'. Очень резвый и легкий."},
-    {"id": "ninja400", "type": "moto", "name": "Kawasaki Ninja 400", "min_budget": 450000, "max_budget": 750000, "cc": 399, "moto_type": "спорт", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "новичок", "спорт"], "min_height": 160, "description": "Лучший спорт-байк для новичков. Удобная посадка."},
-    {"id": "cb500f", "type": "moto", "name": "Honda CB500F", "min_budget": 550000, "max_budget": 900000, "cc": 471, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "description": "Сама надежность. Золотая середина."},
-    {"id": "g310r", "type": "moto", "name": "BMW G310R", "min_budget": 400000, "max_budget": 700000, "cc": 313, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "новичок"], "min_height": 160, "description": "Бюджетный вход в мир BMW."},
-    {"id": "duke390", "type": "moto", "name": "KTM Duke 390", "min_budget": 500000, "max_budget": 850000, "cc": 373, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "спорт"], "min_height": 170, "description": "Хулиган! Очень злой и легкий."},
+    {"id": "mt07", "type": "moto", "name": "Yamaha MT-07", "min_budget": 700000, "max_budget": 1200000, "cc": 689, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "is_used": False, "description": "Легендарный 'мастер торк'. Очень резвый и легкий."},
+    {"id": "ninja400", "type": "moto", "name": "Kawasaki Ninja 400", "min_budget": 450000, "max_budget": 750000, "cc": 399, "moto_type": "спорт", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "новичок", "спорт"], "min_height": 160, "is_used": True, "description": "Лучший спорт-байк для новичков. Много хороших вариантов на вторичке."},
+    {"id": "cb500f", "type": "moto", "name": "Honda CB500F", "min_budget": 550000, "max_budget": 900000, "cc": 471, "moto_type": "нейкед", "transmission": "механика", "cooling": "жидкостное", "purpose": ["город", "трасса", "новичок"], "min_height": 165, "is_used": True, "description": "Сама надежность. Золотая середина."},
     
     # АВТОМОБИЛИ
-    {"id": "camry", "type": "auto", "name": "Toyota Camry", "min_budget": 1500000, "max_budget": 3500000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "description": "Народный выбор для бизнеса и комфортных поездок. Надежная и ликвидная."},
-    {"id": "rio", "type": "auto", "name": "Kia Rio", "min_budget": 800000, "max_budget": 1800000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "description": "Идеальный городской автомобиль. Экономичный и простой в обслуживании."},
-    {"id": "tiguan", "type": "auto", "name": "Volkswagen Tiguan", "min_budget": 2000000, "max_budget": 4500000, "moto_type": "кроссовер", "transmission": "автомат", "cooling": "жидкостное", "description": "Сбалансированный кроссовер. Хорошая шумоизоляция и управляемость."},
-    {"id": "niva", "type": "auto", "name": "Lada Niva Legend", "min_budget": 500000, "max_budget": 900000, "moto_type": "внедорожник", "transmission": "механика", "cooling": "жидкостное", "description": "Легендарный внедорожник. Проходимость есть, комфорта нет, но в грязи не подведет."},
-    {"id": "k5", "type": "auto", "name": "Kia K5", "min_budget": 1800000, "max_budget": 3200000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "description": "Стильный и современный седан. Много технологий за свои деньги."}
+    {"id": "camry", "type": "auto", "name": "Toyota Camry", "min_budget": 1500000, "max_budget": 3500000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "is_used": True, "description": "Народный выбор для бизнеса и комфортных поездок."},
+    {"id": "rio", "type": "auto", "name": "Kia Rio", "min_budget": 800000, "max_budget": 1800000, "moto_type": "седан", "transmission": "автомат", "cooling": "жидкостное", "is_used": False, "description": "Идеальный городской автомобиль."},
+    {"id": "vesta", "type": "auto", "name": "Lada Vesta", "min_budget": 600000, "max_budget": 1500000, "moto_type": "седан", "transmission": "механика", "cooling": "жидкостное", "is_used": False, "description": "Российский седан. Дешевый в обслуживании, запчасти есть везде."},
+    {"id": "solaris", "type": "auto", "name": "Hyundai Solaris", "min_budget": 700000, "max_budget": 1600000, "moto_type": "седан", "transmission": "механика", "cooling": "жидкостное", "is_used": True, "description": "Народный любимец. Надежный движок и доступные запчасти."},
 ]
 
 FAVORITES = {}
 
 class SearchState(StatesGroup):
     vehicle_type = State()
+    condition = State() # Новый или Б/У
     budget = State()
     height = State() 
     cooling = State() 
@@ -51,6 +49,13 @@ def kb_cancel():
 def kb_vehicle_type():
     return ReplyKeyboardMarkup(keyboard=[
         [KeyboardButton(text="🏍 Мотоцикл"), KeyboardButton(text="🚗 Автомобиль")],
+        [KeyboardButton(text="❌ Отмена")],
+    ], resize_keyboard=True)
+
+def kb_condition():
+    return ReplyKeyboardMarkup(keyboard=[
+        [KeyboardButton(text="✨ Новое"), KeyboardButton(text="🔄 Б/У")],
+        [KeyboardButton(text="Не важно")],
         [KeyboardButton(text="❌ Отмена")],
     ], resize_keyboard=True)
 
@@ -104,17 +109,6 @@ async def cmd_start(message: Message, state: FSMContext):
         reply_markup=kb_main()
     )
 
-@dp.message(Command("help"))
-@dp.message(F.text == "ℹ️ Помощь")
-async def cmd_help(message: Message):
-    await message.answer(
-        "🤖 <b>Как я работаю:</b>\n\n"
-        "Сначала выбираешь транспорт (Мото или Авто). Потом я задаю нужные вопросы.\n\n"
-        "Можешь сохранять варианты в избранное ⭐.\n\n"
-        "Команды:\n/start /help /cancel",
-        parse_mode="HTML"
-    )
-
 @dp.message(Command("cancel"))
 @dp.message(F.text == "❌ Отмена")
 async def cmd_cancel(message: Message, state: FSMContext):
@@ -139,10 +133,7 @@ async def show_favorites(message: Message):
 async def add_to_fav(callback: CallbackQuery):
     item_id = callback.data.split("_")[1]
     user_id = callback.from_user.id
-    
-    if user_id not in FAVORITES:
-        FAVORITES[user_id] = []
-        
+    if user_id not in FAVORITES: FAVORITES[user_id] = []
     if item_id in FAVORITES[user_id]:
         FAVORITES[user_id].remove(item_id)
         await callback.answer("Удалено ❌", show_alert=True)
@@ -156,16 +147,23 @@ async def start_search(message: Message, state: FSMContext):
     await state.set_state(SearchState.vehicle_type)
     await message.answer("🤔 Что будем искать?", reply_markup=kb_vehicle_type())
 
-# Защита: если пишут текст вместо выбора
 @dp.message(SearchState.vehicle_type)
 async def process_vehicle_type(message: Message, state: FSMContext):
     t = message.text.lower()
-    if "мото" in t:
-        await state.update_data(v_type="moto")
-    elif "авто" in t:
-        await state.update_data(v_type="auto")
-    else:
-        return await message.answer("⚠️ Пожалуйста, нажми на кнопку ниже (Мотоцикл или Автомобиль).", reply_markup=kb_vehicle_type())
+    if "мото" in t: await state.update_data(v_type="moto")
+    elif "авто" in t: await state.update_data(v_type="auto")
+    else: return await message.answer("⚠️ Нажми на кнопку.", reply_markup=kb_vehicle_type())
+        
+    await state.set_state(SearchState.condition)
+    await message.answer("✨ <b>Ищем новое или с пробегом?</b>", parse_mode="HTML", reply_markup=kb_condition())
+
+@dp.message(SearchState.condition)
+async def process_condition(message: Message, state: FSMContext):
+    t = message.text.lower()
+    if "новое" in t or "новый" in t: await state.update_data(is_used=False)
+    elif "бу" in t or "б/у" in t or "с пробегом" in t: await state.update_data(is_used=True)
+    elif "не важно" in t: await state.update_data(is_used="any")
+    else: return await message.answer("⚠️ Выбери вариант с клавиатуры.", reply_markup=kb_condition())
         
     await state.set_state(SearchState.budget)
     await message.answer("💰 <b>Введи бюджет в рублях:</b>\nНапример: 1000000", parse_mode="HTML", reply_markup=kb_cancel())
@@ -173,11 +171,9 @@ async def process_vehicle_type(message: Message, state: FSMContext):
 @dp.message(SearchState.budget)
 async def process_budget(message: Message, state: FSMContext):
     t = message.text.replace(" ", "").replace("₽", "").replace("р", "")
-    if not t.isdigit():
-        return await message.answer("⚠️ Введи именно число (например 800000).", reply_markup=kb_cancel())
+    if not t.isdigit(): return await message.answer("⚠️ Введи число.", reply_markup=kb_cancel())
     b = int(t)
-    if b < 50000 or b > 20000000:
-        return await message.answer("⚠️ Бюджет от 50 000 до 20 000 000 ₽", reply_markup=kb_cancel())
+    if b < 50000 or b > 20000000: return await message.answer("⚠️ Бюджет от 50 000 до 20 000 000 ₽", reply_markup=kb_cancel())
     await state.update_data(budget=b)
     
     d = await state.get_data()
@@ -191,21 +187,18 @@ async def process_budget(message: Message, state: FSMContext):
 @dp.message(SearchState.height)
 async def process_height(message: Message, state: FSMContext):
     t = message.text.replace("см", "").replace("cm", "").strip()
-    if not t.isdigit():
-        return await message.answer("⚠️ Введи рост числом.", reply_markup=kb_cancel())
+    if not t.isdigit(): return await message.answer("⚠️ Введи число.", reply_markup=kb_cancel())
     h = int(t)
-    if h < 140 or h > 220:
-        return await message.answer("⚠️ Рост от 140 до 220 см", reply_markup=kb_cancel())
+    if h < 140 or h > 220: return await message.answer("⚠️ Рост от 140 до 220 см", reply_markup=kb_cancel())
     await state.update_data(height=h)
     await state.set_state(SearchState.cooling)
     await message.answer("❄️ <b>Выбери охлаждение:</b>", parse_mode="HTML", reply_markup=kb_cooling())
 
 @dp.message(SearchState.cooling)
 async def process_cooling(message: Message, state: FSMContext):
-    t = message.text.lower()
-    if t not in ["жидкостное", "воздушное", "не важно", "неважно"]:
-        return await message.answer("⚠️ Выбери вариант с клавиатуры.", reply_markup=kb_cooling())
-    if t == "неважно": t = "не важно"
+    t = message.text.lower().replace("ё", "е")
+    if t not in ["жидкостное", "воздушное", "не важно", "неважно"]: return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_cooling())
+    if "неважно" in t: t = "не важно"
     await state.update_data(cooling=t)
     await state.set_state(SearchState.purpose)
     await message.answer("🎯 <b>Выбери цель:</b>", parse_mode="HTML", reply_markup=kb_purpose())
@@ -213,24 +206,21 @@ async def process_cooling(message: Message, state: FSMContext):
 @dp.message(SearchState.purpose)
 async def process_purpose(message: Message, state: FSMContext):
     t = message.text.lower()
-    if t not in ["город", "трасса", "спорт", "круиз", "новичок"]:
-        return await message.answer("⚠️ Выбери цель с клавиатуры.", reply_markup=kb_purpose())
+    if t not in ["город", "трасса", "спорт", "круиз", "новичок"]: return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_purpose())
     await state.update_data(purpose=t)
     await state.set_state(SearchState.body_type)
     await message.answer("🏍️ <b>Выбери тип мотоцикла:</b>", parse_mode="HTML", reply_markup=kb_moto_type())
 
 @dp.message(SearchState.body_type)
 async def process_body_type(message: Message, state: FSMContext):
-    t = message.text.lower()
-    if t == "неважно": t = "не важно"
+    t = message.text.lower().replace("ё", "е")
+    if "неважно" in t: t = "не важно"
     d = await state.get_data()
     
     if d["v_type"] == "moto":
-        if t not in ["спорт", "нейкед", "чоппер", "эндуро/турист", "не важно"]:
-            return await message.answer("⚠️ Выбери тип мотоцикла с клавиатуры.", reply_markup=kb_moto_type())
+        if t not in ["спорт", "нейкед", "чоппер", "эндуро/турист", "не важно"]: return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_moto_type())
     else:
-        if t not in ["седан", "кроссовер", "хэтчбек", "внедорожник", "не важно"]:
-            return await message.answer("⚠️ Выбери тип кузова с клавиатуры.", reply_markup=kb_auto_type())
+        if t not in ["седан", "кроссовер", "хэтчбек", "внедорожник", "не важно"]: return await message.answer("⚠️ Выбери с клавиатуры.", reply_markup=kb_auto_type())
             
     await state.update_data(body_type=t)
     await state.set_state(SearchState.transmission)
@@ -238,10 +228,9 @@ async def process_body_type(message: Message, state: FSMContext):
 
 @dp.message(SearchState.transmission)
 async def process_transmission(message: Message, state: FSMContext):
-    t = message.text.lower()
-    if t == "неважно": t = "не важно"
-    if t not in ["механика", "автомат", "не важно"]:
-        return await message.answer("⚠️ Пожалуйста, нажми кнопку (Механика, Автомат, Не важно).", reply_markup=kb_transmission())
+    t = message.text.lower().replace("ё", "е")
+    if "неважно" in t: t = "не важно"
+    if t not in ["механика", "автомат", "не важно"]: return await message.answer("⚠️ Нажми на кнопку.", reply_markup=kb_transmission())
     
     await state.update_data(transmission=t)
     d = await state.get_data()
@@ -252,6 +241,7 @@ async def process_transmission(message: Message, state: FSMContext):
         if m["min_budget"] > d["budget"]: continue
         if d["body_type"] != "не важно" and m["moto_type"] != d["body_type"]: continue
         if d["transmission"] != "не важно" and m["transmission"] != d["transmission"]: continue
+        if d["is_used"] != "any" and m["is_used"] != d["is_used"]: continue # Фильтр по б/у
         
         if d["v_type"] == "moto":
             if m["min_height"] > d.get("height", 0): continue
@@ -265,27 +255,19 @@ async def process_transmission(message: Message, state: FSMContext):
     if not res:
         await message.answer("😔 Ничего не найдено. Попробуй изменить критерии.", reply_markup=kb_main())
     else:
-        tips = [
-            "Перед покупкой обязательно проверь историю по VIN.",
-            "Не забудь про страховку и ТО — это скрытые расходы.",
-            "Торг уместен всегда, даже в салонах.",
-            "Проверь комплектацию: иногда допы выгоднее ставить самому."
-        ]
-        
-        txt_start = f"🔎 <b>Найдено: {len(res)}</b>\n\n"
-        txt_start += f"💡 <i>Совет: {random.choice(tips)}</i>\n\n"
-        await message.answer(txt_start, parse_mode="HTML")
+        await message.answer(f"🔎 <b>Найдено: {len(res)}</b>", parse_mode="HTML")
         
         for i, m in enumerate(res, 1):
+            # Формируем правильную ссылку (новое или б/у)
+            status = "used" if m["is_used"] else "new"
             if d["v_type"] == "moto":
-                link = f"https://auto.ru/motorcycle/all/?query={m['name'].replace(' ', '%20')}"
-                info = f"📊 {m.get('cc', '')} см³ | {m.get('cooling', '')} | {m['moto_type']} | {m['transmission']} | до {m['max_budget']} ₽"
+                link = f"https://auto.ru/motorcycle/{status}/?query={m['name'].replace(' ', '%20')}"
             else:
-                link = f"https://auto.ru/cars/all/?query={m['name'].replace(' ', '%20')}"
-                info = f"🚗 {m['moto_type'].capitalize()} | {m['transmission']} | до {m['max_budget']} ₽"
+                link = f"https://auto.ru/cars/{status}/?query={m['name'].replace(' ', '%20')}"
+                
+            used_text = "🔄 Б/У" if m["is_used"] else "✨ Новое"
             
-            txt = f"<b>{i}. {m['name']}</b>\n"
-            txt += f"{info}\n"
+            txt = f"<b>{i}. {m['name']}</b> ({used_text})\n"
             txt += f"💬 {m['description']}\n"
             
             kb = InlineKeyboardMarkup(inline_keyboard=[
